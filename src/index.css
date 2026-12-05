@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* الخطوط */
+@font-face {
+  font-family: "NaskhSub";
+  src: url("./assets/fonts/thmanyah-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "NaskhSub";
+  src: url("./assets/fonts/thmanyah-SerifBlack.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* الهوية: #780000 #C1121F #FDF0D5 #003049 #669BBC */
+:root {
+  --bg: #FDF0D5;
+  --surface: color-mix(in srgb, #FDF0D5 55%, #fff);
+  --ink: #003049;
+  --brand: #780000;
+  --accent: #C1121F;
+  --soft: #669BBC;
+  --on-brand: #FDF0D5;
+
+  --line: color-mix(in srgb, #003049 18%, #FDF0D5);
+  --muted: color-mix(in srgb, #003049 72%, #FDF0D5);
+  --tint: color-mix(in srgb, #669BBC 18%, #FDF0D5);
+}
+
+.dark {
+  --bg: color-mix(in srgb, #003049 38%, #000);
+  --surface: #003049;
+  --ink: #FDF0D5;
+  --brand: #669BBC;
+  --accent: #C1121F;
+  --soft: #669BBC;
+  --on-brand: #00141f;
+
+  --line: color-mix(in srgb, #669BBC 35%, #003049);
+  --muted: color-mix(in srgb, #FDF0D5 75%, #003049);
+  --tint: color-mix(in srgb, #669BBC 14%, #003049);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-tint: var(--tint);
+  --color-onbrand: var(--on-brand);
+
+  --font-sans: "NaskhSub", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-serif: "NaskhSub", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+html {
+  font-size: 17px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* تطبيق الخط الأساسي على كل العناصر */
+html,
+body,
+div,
+span,
+p,
+a,
+li,
+ul,
+ol,
+label,
+input,
+select,
+textarea,
+button,
+table,
+td,
+th {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+/* العناوين والنصوص الثقيلة تستخدم Serif Black */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b,
+.font-black,
+.font-bold,
+.heading,
+.title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid var(--soft);
+  outline-offset: 2px;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+button {
+  cursor: pointer;
+}
+
+.flip {
+  perspective: 900px;
+}
+
+@media print {
+  aside,
+  header,
+  nav {
+    display: none !important;
+  }
+}
