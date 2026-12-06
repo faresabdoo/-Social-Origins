@@ -10,7 +10,7 @@ function Rings({ rings, note }) {
   return <div><div className="mx-auto flex max-w-md flex-col gap-2">{rings.map((r, i) => <div key={i} className={'rounded-[2rem] border border-line px-5 py-4 text-center font-bold ' + cols[i]} style={{ marginInline: i * 18 }}>{r}</div>)}</div>{note && <p className="mt-3 text-sm text-muted">{note}</p>}</div>;
 }
 function Table({ head, rows }) {
-  return <div className="overflow-x-auto"><table className="w-full min-w-[420px] border-collapse text-sm"><thead><tr>{head.map((h, i) => <th key={i} className="border border-line bg-brand p-2 text-onbrand">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i} className={i % 2 ? 'bg-tint' : ''}>{r.map((c, j) => <td key={j} className={'border border-line p-2 ' + (j === 0 ? 'font-bold' : '')}>{c}</td>)}</tr>)}</tbody></table></div>;
+  return <div className="overflow-x-auto"><table className="w-full min-w-[90%] border-collapse text-sm"><thead><tr>{head.map((h, i) => <th key={i} className="border border-line bg-brand p-2 text-onbrand">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i} className={i % 2 ? 'bg-tint' : ''}>{r.map((c, j) => <td key={j} className={'border border-line p-2 ' + (j === 0 ? 'font-bold' : '')}>{c}</td>)}</tr>)}</tbody></table></div>;
 }
 export function Visual({ id }) {
   const v = VISUALS[id]; if (!v) return null;
