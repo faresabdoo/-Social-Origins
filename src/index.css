@@ -131,7 +131,9 @@ button {
 .flip {
   perspective: 900px;
 }
-
+select{
+  width: 100%;
+}
 @media print {
   aside,
   header,
